@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA Validacija v3 — podaci za vašu web stranicu</title>
+<meta name="description" content="Online obrazac za validaciju klijenata NEXORE: podaci o poslovanju, obvezni cjenik, zakonski podaci i želje za stranicu.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0c10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c10'/%3E%3Cpath d='M8 24V8h3.4l9.2 10.6V8H24v16h-3.4L11.4 13.4V24z' fill='%23e3b873'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="znak" aria-hidden="true">N</span><span>NEXORA</span></div>
+    <span class="oznaka-v">Validacija klijenata · v3</span>
+  </header>
+
+  <section class="hero" aria-labelledby="naslov">
+    <div>
+      <span class="nad">Prije izrade vaše stranice</span>
+      <h1 id="naslov">Jedan obrazac.<br>Sve što treba za stranicu <em>po zakonu i po mjeri.</em></h1>
+      <p class="uvod">Odgovorite u nekoliko koraka. Vaši se odgovori automatski spremaju u ovom pregledniku, pa ništa ne gubite ako zatvorite ili osvježite stranicu.</p>
+    </div>
+    <div class="hero-info">
+      <div><span class="n">1</span><span><b>Pitanja po mjeri</b> — samo ono što se tiče vašeg posla</span></div>
+      <div><span class="n">2</span><span><b>Cjenik je uključen</b> — zakon ga traži za sve koji prodaju potrošačima</span></div>
+      <div><span class="n">3</span><span><b>Potvrda s brojem prijave</b> — znate da je stiglo tek kad vidite broj</span></div>
+    </div>
+  </section>
+
+  <main class="kartica" id="upitnik">
+    <div class="napredak" id="napredak">
+      <div class="napredak-red">
+        <span class="kx" id="korak-tekst">Korak 1 od 6</span>
+        <span class="kn" id="korak-naziv">Poslovanje</span>
+      </div>
+      <div class="traka" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="traka-uloga" aria-label="Napredak obrasca"><i id="traka"></i></div>
+      <ol class="tocke" id="tocke">
+        <li>Poslovanje</li><li>Stranica</li><li>Cjenik</li><li>Zakonski podaci</li><li>Funkcije i stil</li><li>Kontakt</li>
+      </ol>
+      <div class="nacrt-red">
+        <span class="nacrt" id="nacrt" role="status" aria-live="polite"></span>
+        <button type="button" class="veza" id="ocisti">Očisti obrazac</button>
+      </div>
+    </div>
+
+    <div class="vraceno" id="vraceno" hidden>
+      <span>Nastavljate tamo gdje ste stali — vaši raniji odgovori su vraćeni.</span>
+    </div>
+
+    <form id="forma" novalidate autocomplete="on">
+      <!-- ============ KORAK 1: POSLOVANJE ============ -->
+      <section class="korak akt" data-korak="1" aria-labelledby="k1-naslov">
+        <h2 id="k1-naslov" tabindex="-1">Tko ste i čime se bavite?</h2>
+        <p class="opis">Osnovni podaci o vašem poslovanju. Polja označena zvjezdicom (*) su obvezna.</p>
+
+        <div class="polje">
+          <label for="naziv">Naziv firme, obrta ili objekta <span class="zv">*</span></label>
+          <input type="text" id="naziv" name="naziv" maxlength="140" autocomplete="organization" required>
+        </div>
+
+        <fieldset>
+          <legend>Pravni oblik <span class="zv">*</span></legend>
+          <p class="pomoc">Kako ste registrirani — to određuje koji se zakonski podaci moraju navesti na stranici.</p>
+          <div class="cipovi" id="pravni-oblik">
+            <label class="cip"><input type="radio" name="pravni_oblik" value="d.o.o."><span>d.o.o.</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="j.d.o.o."><span>j.d.o.o.</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="Obrt"><span>Obrt</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="OPG"><span>OPG</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="Iznajmljivač (fizička osoba)"><span>Iznajmljivač</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="Slobodno zanimanje"><span>Slobodno zanimanje</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="Udruga"><span>Udruga</span></label>
+            <label class="cip"><input type="radio" name="pravni_oblik" value="Drugo"><span>Drugo</span></label>
+          </div>
+          <div class="polje uvjet" id="pravni-drugo-okvir" hidden>
+            <label for="pravni_oblik_drugo">Navedite pravni oblik <span class="zv">*</span></label>
+            <input type="text" id="pravni_oblik_drugo" name="pravni_oblik_drugo" maxlength="80">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Čime se bavite? <span class="zv">*</span></legend>
+          <p class="pomoc">Odaberite najbližu djelatnost — sljedeća pitanja prilagodit ćemo vašem poslu.</p>
+          <div class="mreza m3">
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Smještaj"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span><span><span class="t">Smještaj</span><span class="d">Apartmani, vile, sobe, kuće za odmor</span></span></label>
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Salon"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6L20 19M8.6 15.4L20 5"/></svg></span><span><span class="t">Salon</span><span class="d">Frizerski, beauty, kozmetički, nokti</span></span></label>
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Restoran ili kafić"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10"/><path d="M17 3c-1.5 1.5-2 4-2 6s.7 3 2 3v9"/></svg></span><span><span class="t">Restoran ili kafić</span><span class="d">Restoran, konoba, bistro, caffe bar</span></span></label>
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Trgovina ili webshop"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span><span class="t">Trgovina ili webshop</span><span class="d">Prodaja proizvoda, online ili u trgovini</span></span></label>
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Obrt ili usluge"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2z"/></svg></span><span><span class="t">Obrt ili usluge</span><span class="d">Servisi, majstori, prijevoz, čišćenje</span></span></label>
+            <label class="izbor velika"><input type="radio" name="djelatnost" value="Drugo"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><span class="t">Drugo</span><span class="d">Ordinacija, edukacija, udruga…</span></span></label>
+          </div>
+        </fieldset>
+
+        <div class="polje">
+          <label for="cime">Opišite ukratko čime se bavite <span class="zv">*</span></label>
+          <textarea id="cime" name="cime" rows="3" maxlength="800" required></textarea>
+          <p class="pomoc">Jedna ili dvije rečenice, npr. što nudite i kome.</p>
+        </div>
+
+        <!-- Grane po djelatnosti -->
+        <div class="grana" data-grana="Smještaj">
+          <p class="grana-naslov">Pitanja za smještaj</p>
+          <fieldset><legend>Koliko jedinica iznajmljujete?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="s_jedinice" value="1"><span>1</span></label>
+              <label class="cip"><input type="radio" name="s_jedinice" value="2–3"><span>2–3</span></label>
+              <label class="cip"><input type="radio" name="s_jedinice" value="4–10"><span>4–10</span></label>
+              <label class="cip"><input type="radio" name="s_jedinice" value="Više od 10"><span>Više od 10</span></label>
+            </div></fieldset>
+          <fieldset><legend>Na kojim portalima ste trenutno? <span class="op">(više odgovora)</span></legend>
+            <div class="cipovi">
+              <label class="cip"><input type="checkbox" name="s_portali" value="Booking.com"><span>Booking.com</span></label>
+              <label class="cip"><input type="checkbox" name="s_portali" value="Airbnb"><span>Airbnb</span></label>
+              <label class="cip"><input type="checkbox" name="s_portali" value="Drugi portali"><span>Drugi portali</span></label>
+              <label class="cip"><input type="checkbox" name="s_portali" value="Nisam na portalima"><span>Nisam na portalima</span></label>
+            </div></fieldset>
+          <fieldset><legend>Na kojim jezicima vam dolaze gosti? <span class="op">(više odgovora)</span></legend>
+            <div class="cipovi">
+              <label class="cip"><input type="checkbox" name="s_jezici" value="Hrvatski"><span>Hrvatski</span></label>
+              <label class="cip"><input type="checkbox" name="s_jezici" value="Engleski"><span>Engleski</span></label>
+              <label class="cip"><input type="checkbox" name="s_jezici" value="Njemački"><span>Njemački</span></label>
+              <label class="cip"><input type="checkbox" name="s_jezici" value="Talijanski"><span>Talijanski</span></label>
+              <label class="cip"><input type="checkbox" name="s_jezici" value="Drugi"><span>Drugi</span></label>
+            </div></fieldset>
+        </div>
+
+        <div class="grana" data-grana="Salon">
+          <p class="grana-naslov">Pitanja za salon</p>
+          <fieldset><legend>Koliko djelatnika radi u salonu?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="sa_djelatnici" value="1"><span>1</span></label>
+              <label class="cip"><input type="radio" name="sa_djelatnici" value="2–3"><span>2–3</span></label>
+              <label class="cip"><input type="radio" name="sa_djelatnici" value="4–6"><span>4–6</span></label>
+              <label class="cip"><input type="radio" name="sa_djelatnici" value="Više od 6"><span>Više od 6</span></label>
+            </div></fieldset>
+          <fieldset><legend>Kako se klijenti danas naručuju? <span class="op">(više odgovora)</span></legend>
+            <div class="cipovi">
+              <label class="cip"><input type="checkbox" name="sa_narucivanje" value="Telefon"><span>Telefon</span></label>
+              <label class="cip"><input type="checkbox" name="sa_narucivanje" value="Instagram / Facebook poruke"><span>Instagram / Facebook poruke</span></label>
+              <label class="cip"><input type="checkbox" name="sa_narucivanje" value="WhatsApp / Viber"><span>WhatsApp / Viber</span></label>
+              <label class="cip"><input type="checkbox" name="sa_narucivanje" value="Osobno u salonu"><span>Osobno u salonu</span></label>
+              <label class="cip"><input type="checkbox" name="sa_narucivanje" value="Online sustav za termine"><span>Online sustav za termine</span></label>
+            </div></fieldset>
+        </div>
+
+        <div class="grana" data-grana="Restoran ili kafić">
+          <p class="grana-naslov">Pitanja za restoran ili kafić</p>
+          <fieldset><legend>Nudite li dostavu ili narudžbe za van?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="r_dostava" value="Da"><span>Da</span></label>
+              <label class="cip"><input type="radio" name="r_dostava" value="Ne"><span>Ne</span></label>
+            </div></fieldset>
+          <fieldset><legend>Želite li online rezervaciju stolova?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="r_stolovi" value="Da"><span>Da</span></label>
+              <label class="cip"><input type="radio" name="r_stolovi" value="Ne"><span>Ne</span></label>
+              <label class="cip"><input type="radio" name="r_stolovi" value="Nisam siguran/na"><span>Nisam siguran/na</span></label>
+            </div></fieldset>
+        </div>
+
+        <div class="grana" data-grana="Trgovina ili webshop">
+          <p class="grana-naslov">Pitanja za trgovinu</p>
+          <fieldset><legend>Koliko proizvoda otprilike prodajete?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="t_proizvodi" value="Do 20"><span>Do 20</span></label>
+              <label class="cip"><input type="radio" name="t_proizvodi" value="21–100"><span>21–100</span></label>
+              <label class="cip"><input type="radio" name="t_proizvodi" value="Više od 100"><span>Više od 100</span></label>
+            </div></fieldset>
+          <fieldset><legend>Prodajete li hranu, piće, kozmetiku ili proizvode za kućanstvo?</legend>
+            <p class="pomoc">Za tu robu bazna cijena u cjeniku gleda se na drugi referentni datum, pa je važno znati.</p>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="t_hrana" value="Da"><span>Da</span></label>
+              <label class="cip"><input type="radio" name="t_hrana" value="Ne"><span>Ne</span></label>
+            </div></fieldset>
+        </div>
+
+        <p class="greska" id="gr-1" role="alert"></p>
+      </section>
+
+      <!-- ============ KORAK 2: TRŽIŠTE I STRANICA ============ -->
+      <section class="korak" data-korak="2" aria-labelledby="k2-naslov">
+        <h2 id="k2-naslov" tabindex="-1">Gdje poslujete i kakvu stranicu trebate?</h2>
+        <p class="opis">Država u kojoj poslujete određuje koja pravila vrijede za vašu stranicu.</p>
+
+        <fieldset>
+          <legend>Tržište / država poslovanja <span class="zv">*</span></legend>
+          <div class="mreza">
+            <label class="izbor"><input type="radio" name="trziste" value="Hrvatska"><span class="ozn"></span><span><span class="t">Hrvatska</span><span class="d">Poslujete i prodajete u RH</span></span></label>
+            <label class="izbor"><input type="radio" name="trziste" value="Druga članica EU"><span class="ozn"></span><span><span class="t">Druga članica EU</span><span class="d">Npr. Slovenija, Njemačka, Austrija, Italija</span></span></label>
+            <label class="izbor"><input type="radio" name="trziste" value="Izvan EU"><span class="ozn"></span><span><span class="t">Izvan EU</span><span class="d">Npr. Švicarska, UK, SAD, BiH, Srbija</span></span></label>
+          </div>
+          <div class="polje uvjet" id="drzava-okvir" hidden>
+            <label for="drzava">U kojoj državi poslujete i kojim se kupcima obraćate? <span class="zv">*</span></label>
+            <input type="text" id="drzava" name="drzava" maxlength="120">
+            <p class="pomoc">Ako prodajete kupcima u više država, navedite sve — pravila se provjeravaju i za državu kupaca.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kome prodajete? <span class="zv">*</span></legend>
+          <div class="mreza m3">
+            <label class="izbor"><input type="radio" name="kupci" value="B2C"><span class="ozn"></span><span><span class="t">Potrošačima (B2C)</span><span class="d">Privatnim osobama, gostima, klijentima</span></span></label>
+            <label class="izbor"><input type="radio" name="kupci" value="B2B"><span class="ozn"></span><span><span class="t">Samo firmama (B2B)</span><span class="d">Isključivo tvrtkama i obrtima</span></span></label>
+            <label class="izbor"><input type="radio" name="kupci" value="B2C i B2B"><span class="ozn"></span><span><span class="t">Oboje</span><span class="d">I potrošačima i firmama</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kakvu stranicu trebate? <span class="zv">*</span></legend>
+          <p class="pomoc">Cjenik je uključen u svaku vrstu stranice. Ovdje birate samo treba li stranica i primati rezervacije ili narudžbe.</p>
+          <div class="mreza">
+            <label class="izbor"><input type="radio" name="tip_stranice" value="Informativna stranica"><span class="ozn"></span><span><span class="t">Informativna stranica</span><span class="d">Predstavlja vaš posao, s cjenikom i kontaktom; upiti stižu pozivom ili porukom</span></span></label>
+            <label class="izbor"><input type="radio" name="tip_stranice" value="Stranica sa sustavom rezervacija / termina"><span class="ozn"></span><span><span class="t">Sustav rezervacija / termina</span><span class="d">Gosti ili klijenti sami biraju datum ili termin, uz cjenik</span></span></label>
+            <label class="izbor"><input type="radio" name="tip_stranice" value="Webshop / online narudžbe"><span class="ozn"></span><span><span class="t">Webshop / online narudžbe</span><span class="d">Kupci naručuju i plaćaju online, uz cjenik</span></span></label>
+            <label class="izbor"><input type="radio" name="tip_stranice" value="Nisam siguran/na — trebam prijedlog"><span class="ozn"></span><span><span class="t">Nisam siguran/na</span><span class="d">Predložit ćemo vam najbolju vrstu stranice</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Imate li već web stranicu?</legend>
+          <div class="cipovi">
+            <label class="cip"><input type="radio" name="ima_web" value="Da"><span>Da</span></label>
+            <label class="cip"><input type="radio" name="ima_web" value="Ne"><span>Ne</span></label>
+            <label class="cip"><input type="radio" name="ima_web" value="Samo društvene mreže"><span>Samo društvene mreže</span></label>
+          </div>
+          <div class="polje uvjet" id="web-okvir" hidden>
+            <label for="web_url">Adresa postojeće stranice ili profila <span class="op">(opcionalno)</span></label>
+            <input type="text" id="web_url" name="web_url" maxlength="200" inputmode="url">
+            <p class="pomoc">Možete upisati adresu stranice ili naziv profila na društvenoj mreži.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Imate li domenu i logotip?</legend>
+          <div class="cipovi">
+            <label class="cip"><input type="checkbox" name="domena_logo" value="Imam domenu"><span>Imam domenu</span></label>
+            <label class="cip"><input type="checkbox" name="domena_logo" value="Imam logotip"><span>Imam logotip</span></label>
+            <label class="cip"><input type="checkbox" name="domena_logo" value="Nemam ni jedno"><span>Nemam ni jedno</span></label>
+          </div>
+        </fieldset>
+
+        <p class="greska" id="gr-2" role="alert"></p>
+      </section>
+
+      <!-- ============ KORAK 3: OBVEZNI CJENIK ============ -->
+      <section class="korak" data-korak="3" aria-labelledby="k3-naslov">
+        <h2 id="k3-naslov" tabindex="-1">Obvezni cjenik usluga / proizvoda</h2>
+
+        <div class="info-okvir" id="cjenik-obvezan-info">
+          <b>Cjenik je obvezan dio svake stranice za potrošače.</b>
+          Upišite usluge ili proizvode s cijenama u eurima. Ako je neka stavka na akciji ili posebnoj ponudi, označite „DA“ i upišite baznu cijenu.
+        </div>
+        <div class="info-okvir b2b" id="cjenik-b2b-info" hidden>
+          <b>Označili ste da radite isključivo s firmama (B2B).</b>
+          Za čisto B2B poslovanje cjenik nije zakonski obvezan na isti način, pa ga ovdje možete preskočiti. Ako ipak prodajete i privatnim osobama, vratite se na prethodni korak i promijenite odgovor.
+        </div>
+
+        <fieldset id="cjenik-nacin-okvir">
+          <legend>Kako želite unijeti cjenik? <span class="zv" id="cjenik-zv">*</span></legend>
+          <div class="mreza m3">
+            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Tablica"><span class="ozn"></span><span><span class="t">Upisujem u tablicu</span><span class="d">Redak po redak, najtočnije</span></span></label>
+            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Zalijepljeni tekst"><span class="ozn"></span><span><span class="t">Lijepim tekst cjenika</span><span class="d">Kopirajte postojeći cjenik ovdje</span></span></label>
+            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Poslat ću naknadno"><span class="ozn"></span><span><span class="t">Poslat ću naknadno</span><span class="d">Npr. fotografiju ili PDF cjenika e-mailom</span></span></label>
+            <label class="izbor" id="cjenik-preskoci-izbor" hidden><input type="radio" name="cjenik_nacin" value="Preskačem (samo B2B)"><span class="ozn"></span><span><span class="t">Preskačem cjenik</span><span class="d">Samo za poslovanje isključivo s firmama</span></span></label>
+          </div>
+        </fieldset>
+
+        <div id="cjenik-tablica-okvir" hidden>
+          <div class="tablica-omot">
+            <table class="cjenik" id="cjenik-tablica">
+              <thead>
+                <tr>
+                  <th scope="col" class="c-rb">#</th>
+                  <th scope="col">Naziv usluge / proizvoda</th>
+                  <th scope="col">Maloprodajna cijena (EUR)</th>
+                  <th scope="col">Posebni oblik prodaje</th>
+                  <th scope="col">Bazna cijena (EUR)</th>
+                  <th scope="col"><span class="sr-only">Ukloni</span></th>
+                </tr>
+              </thead>
+              <tbody id="cjenik-tijelo"></tbody>
+            </table>
+          </div>
+          <p class="pomoc">Posebni oblik prodaje = akcija, sniženje ili posebna ponuda. Bazna cijena je cijena koja je vrijedila 10. 9. 2026. (za hranu, piće, kozmetiku i proizvode za kućanstvo 2. 5. 2025.), odnosno cijena na dan kad ste uslugu prvi put ponudili ako je to bilo kasnije.</p>
+          <button type="button" class="btn btn-obrub mali" id="dodaj-red">+ Dodaj stavku</button>
+        </div>
+
+        <div class="polje" id="cjenik-tekst-okvir" hidden>
+          <label for="cjenik_tekst">Zalijepite tekst cjenika <span class="zv">*</span></label>
+          <textarea id="cjenik_tekst" name="cjenik_tekst" rows="8" maxlength="20000"></textarea>
+          <p class="pomoc">Za svaku stavku navedite naziv i cijenu u eurima, a za akcije i baznu cijenu. Mi ćemo ga pretvoriti u urednu tablicu i poslati vam na potvrdu.</p>
+        </div>
+
+        <div class="info-okvir" id="cjenik-naknadno-okvir" hidden>
+          U redu. Nakon slanja obrasca pošaljite cjenik (fotografiju, PDF ili tekst) na e-mail koji ćete upisati u zadnjem koraku, uz broj prijave koji ćete dobiti. <b>Stranica ne može ići u objavu dok cjenik ne stigne.</b>
+        </div>
+
+        <div class="polje">
+          <label for="cjenik_napomena">Napomena uz cjenik <span class="op">(opcionalno)</span></label>
+          <textarea id="cjenik_napomena" name="cjenik_napomena" rows="2" maxlength="1000"></textarea>
+          <p class="pomoc">Npr. sezonske cijene, cijena po noćenju ili po osobi, popusti za dulji boravak.</p>
+        </div>
+
+        <p class="greska" id="gr-3" role="alert"></p>
+      </section>
+
+      <!-- ============ KORAK 4: ZAKONSKI PODACI ============ -->
+      <section class="korak" data-korak="4" aria-labelledby="k4-naslov">
+        <h2 id="k4-naslov" tabindex="-1">Zakonski podaci za stranicu</h2>
+        <p class="opis">Zakon traži da na stranici budu jasno navedeni podaci o vlasniku i način za pisane prigovore. Što ne znate sada, označite i dopunit ćemo kasnije.</p>
+
+        <div class="dva">
+          <div class="polje">
+            <label for="oib">OIB / porezni broj <span class="zv">*</span></label>
+            <input type="text" id="oib" name="oib" maxlength="30" inputmode="numeric">
+            <p class="pomoc">Za poslovanje u RH OIB ima 11 znamenki.</p>
+          </div>
+          <div class="polje">
+            <label for="pdv_id">PDV identifikacijski broj <span class="op">(ako ste u sustavu PDV-a)</span></label>
+            <input type="text" id="pdv_id" name="pdv_id" maxlength="30">
+          </div>
+        </div>
+
+        <div class="polje">
+          <label for="sjediste">Sjedište / poslovna adresa <span class="zv">*</span></label>
+          <input type="text" id="sjediste" name="sjediste" maxlength="200" autocomplete="street-address">
+        </div>
+
+        <div class="dva">
+          <div class="polje">
+            <label for="registar">Nadležni registar i broj upisa <span class="op">(MBS za tvrtke, MBO za obrte)</span></label>
+            <input type="text" id="registar" name="registar" maxlength="160">
+          </div>
+          <div class="polje" id="kapital-okvir" hidden>
+            <label for="kapital">Temeljni kapital i je li uplaćen u cijelosti <span class="op">(za d.o.o. / j.d.o.o.)</span></label>
+            <input type="text" id="kapital" name="kapital" maxlength="120">
+          </div>
+        </div>
+
+        <div class="dva" id="uprava-okvir" hidden>
+          <div class="polje">
+            <label for="uprava">Članovi uprave / direktor <span class="op">(za d.o.o. / j.d.o.o.)</span></label>
+            <input type="text" id="uprava" name="uprava" maxlength="200">
+          </div>
+          <div class="polje">
+            <label for="banka">Poslovna banka i IBAN <span class="op">(za d.o.o. / j.d.o.o.)</span></label>
+            <input type="text" id="banka" name="banka" maxlength="200">
+          </div>
+        </div>
+
+        <div class="polje">
+          <label for="nadzorno">Nadležno tijelo ili odobrenje za djelatnost <span class="op">(npr. rješenje o kategorizaciji za smještaj, ako postoji)</span></label>
+          <input type="text" id="nadzorno" name="nadzorno" maxlength="200">
+        </div>
+
+        <div class="dva">
+          <div class="polje">
+            <label for="prigovor_email">E-mail za pisane prigovore potrošača <span class="zv">*</span></label>
+            <input type="email" id="prigovor_email" name="prigovor_email" maxlength="120" inputmode="email" autocomplete="email">
+            <p class="pomoc">Na tu adresu kupci šalju pisani prigovor; odgovoriti treba najkasnije u 15 dana.</p>
+          </div>
+          <div class="polje">
+            <label for="javni_kontakt">Javni telefon ili e-mail za stranicu <span class="zv">*</span></label>
+            <input type="text" id="javni_kontakt" name="javni_kontakt" maxlength="160">
+            <p class="pomoc">Kontakt koji će biti javno objavljen na stranici.</p>
+          </div>
+        </div>
+
+        <label class="kvacica"><input type="checkbox" id="podaci_kasnije" name="podaci_kasnije"><span>Neke zakonske podatke trenutno nemam pri ruci — dopunit ću ih naknadno.</span></label>
+
+        <!-- Webshop -->
+        <div class="blok-webshop" id="webshop-blok" hidden>
+          <p class="grana-naslov">Podaci za webshop / online narudžbe</p>
+          <p class="pomoc">Kod online prodaje kupac prije kupnje mora znati uvjete, dostavu, plaćanje i pravo na povrat.</p>
+
+          <fieldset><legend>Imate li već opće uvjete poslovanja? <span class="zv">*</span></legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="ws_uvjeti" value="Da, imam"><span>Da, imam</span></label>
+              <label class="cip"><input type="radio" name="ws_uvjeti" value="Ne, trebam pripremu"><span>Ne, trebam pripremu</span></label>
+            </div></fieldset>
+
+          <div class="polje">
+            <label for="ws_povrat">Pravo na povrat / raskid u 14 dana — iznimke i troškovi povrata <span class="op">(opcionalno)</span></label>
+            <textarea id="ws_povrat" name="ws_povrat" rows="2" maxlength="800"></textarea>
+            <p class="pomoc">Kupac u pravilu može odustati u 14 dana. Navedite ako za neke proizvode vrijedi iznimka (npr. hrana, proizvodi po mjeri) i tko plaća povrat.</p>
+          </div>
+
+          <div class="dva">
+            <div class="polje">
+              <label for="ws_dostava">Načini, rokovi i cijene dostave <span class="zv">*</span></label>
+              <textarea id="ws_dostava" name="ws_dostava" rows="3" maxlength="800"></textarea>
+              <p class="pomoc">Npr. dostavna služba, rok isporuke, cijena dostave, države u koje dostavljate, osobno preuzimanje.</p>
+            </div>
+            <div class="polje">
+              <label for="ws_placanje">Prihvaćeni načini plaćanja <span class="zv">*</span></label>
+              <textarea id="ws_placanje" name="ws_placanje" rows="3" maxlength="800"></textarea>
+              <p class="pomoc">Npr. kartice, pouzeće, virman, PayPal, i naziv pružatelja kartičnog plaćanja ako ga imate.</p>
+            </div>
+          </div>
+
+          <fieldset><legend>Prodajete li robu koja se mjeri (kg, l, m)? <span class="zv">*</span></legend>
+            <p class="pomoc">Za takvu robu uz cijenu mora biti istaknuta i cijena za jedinicu mjere (npr. €/kg, €/l).</p>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="ws_jedinicne" value="Da"><span>Da</span></label>
+              <label class="cip"><input type="radio" name="ws_jedinicne" value="Ne"><span>Ne</span></label>
+            </div></fieldset>
+
+          <fieldset><legend>Veličina poslovanja <span class="op">(zbog pravila pristupačnosti webshopa)</span></legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="ws_velicina" value="Manje od 10 zaposlenih"><span>Manje od 10 zaposlenih</span></label>
+              <label class="cip"><input type="radio" name="ws_velicina" value="10 ili više zaposlenih"><span>10 ili više zaposlenih</span></label>
+              <label class="cip"><input type="radio" name="ws_velicina" value="Ne znam"><span>Ne znam</span></label>
+            </div></fieldset>
+        </div>
+
+        <!-- Rezervacije -->
+        <div class="blok-rez" id="rezervacije-blok" hidden>
+          <p class="grana-naslov">Uvjeti rezervacija / termina</p>
+          <div class="dva">
+            <div class="polje">
+              <label for="rez_otkaz">Uvjeti otkazivanja i izmjene <span class="op">(opcionalno)</span></label>
+              <textarea id="rez_otkaz" name="rez_otkaz" rows="2" maxlength="800"></textarea>
+            </div>
+            <div class="polje">
+              <label for="rez_placanje">Plaćanje pri rezervaciji <span class="op">(opcionalno)</span></label>
+              <textarea id="rez_placanje" name="rez_placanje" rows="2" maxlength="800"></textarea>
+              <p class="pomoc">Npr. bez plaćanja unaprijed, kapara, puna uplata karticom.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="greska" id="gr-4" role="alert"></p>
+      </section>
+
+      <!-- ============ KORAK 5: FUNKCIJE I STIL ============ -->
+      <section class="korak" data-korak="5" aria-labelledby="k5-naslov">
+        <h2 id="k5-naslov" tabindex="-1">Što stranica treba raditi i kako izgledati?</h2>
+        <p class="opis">Ponuđene su samo opcije koje imaju smisla za vašu djelatnost. Sve je opcionalno.</p>
+
+        <div id="funkcije-okvir"></div>
+        <div id="vizuali-okvir"></div>
+
+        <fieldset>
+          <legend>Kolačići i praćenje posjeta</legend>
+          <p class="pomoc">Za male informativne stranice preporučujemo samo nužne kolačiće — tada posjetitelje ne dočekuje dosadna obavijest o kolačićima.</p>
+          <div class="mreza">
+            <label class="izbor"><input type="radio" name="kolacici" value="Samo nužni kolačići (preporuka, bez obavijesti o kolačićima)" checked><span class="ozn"></span><span><span class="t">Samo nužni kolačići <span class="preporuka">preporuka</span></span><span class="d">Bez analitike i marketinških piksela</span></span></label>
+            <label class="izbor"><input type="radio" name="kolacici" value="Želim analitiku / marketinške piksele"><span class="ozn"></span><span><span class="t">Želim analitiku ili marketing</span><span class="d">Npr. Google Analytics ili Meta Pixel — tada je potrebna obavijest o kolačićima s izborom</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Prikazujete li recenzije kupaca ili gostiju?</legend>
+          <div class="cipovi">
+            <label class="cip"><input type="radio" name="recenzije" value="Da"><span>Da</span></label>
+            <label class="cip"><input type="radio" name="recenzije" value="Ne"><span>Ne</span></label>
+          </div>
+          <div class="polje uvjet" id="recenzije-okvir" hidden>
+            <label for="recenzije_izvor">Odakle dolaze recenzije i kako znate da su od pravih kupaca? <span class="op">(opcionalno)</span></label>
+            <input type="text" id="recenzije_izvor" name="recenzije_izvor" maxlength="300">
+            <p class="pomoc">Npr. Google, Booking.com — zakon zabranjuje lažne recenzije.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kakav vam se izgled sviđa?</legend>
+          <div class="mreza m2">
+            <label class="izbor"><input type="radio" name="stil" value="Moderan i futuristički"><span class="ozn"></span><span><span class="t">Moderan i futuristički</span><span class="d">Tamna podloga, svjetlosni naglasci, čiste linije</span></span></label>
+            <label class="izbor"><input type="radio" name="stil" value="Elegantan i luksuzan"><span class="ozn"></span><span><span class="t">Elegantan i luksuzan</span><span class="d">Puno prostora, profinjene boje, filmski dojam</span></span></label>
+            <label class="izbor"><input type="radio" name="stil" value="Topao i prirodan"><span class="ozn"></span><span><span class="t">Topao i prirodan</span><span class="d">Prirodne boje, ugodan i domaći dojam</span></span></label>
+            <label class="izbor"><input type="radio" name="stil" value="Svijetao i minimalistički"><span class="ozn"></span><span><span class="t">Svijetao i minimalistički</span><span class="d">Bijela podloga, jednostavno i pregledno</span></span></label>
+            <label class="izbor"><input type="radio" name="stil" value="Prepustite NEXORI"><span class="ozn"></span><span><span class="t">Prepustite NEXORI</span><span class="d">Predložit ćemo stil koji najbolje odgovara vašem poslu</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Kakve su vaše fotografije?</legend>
+          <div class="cipovi">
+            <label class="cip"><input type="radio" name="fotografije" value="Imam profesionalne fotografije"><span>Imam profesionalne</span></label>
+            <label class="cip"><input type="radio" name="fotografije" value="Imam fotografije s mobitela"><span>Imam s mobitela</span></label>
+            <label class="cip"><input type="radio" name="fotografije" value="Nemam fotografije"><span>Nemam fotografije</span></label>
+          </div>
+        </fieldset>
+
+        <div class="dva">
+          <div class="polje">
+            <label for="uzor1">Stranica koja vam se sviđa — 1 <span class="op">(opcionalno)</span></label>
+            <input type="text" id="uzor1" name="uzor1" maxlength="200">
+          </div>
+          <div class="polje">
+            <label for="uzor2">Stranica koja vam se sviđa — 2 <span class="op">(opcionalno)</span></label>
+            <input type="text" id="uzor2" name="uzor2" maxlength="200">
+          </div>
+        </div>
+        <p class="pomoc gore">Možete upisati adresu stranice ili naziv tvrtke čiji vam se izgled sviđa.</p>
+
+        <fieldset>
+          <legend>Željeni rok</legend>
+          <div class="cipovi">
+            <label class="cip"><input type="radio" name="rok" value="Do 2 tjedna"><span>Do 2 tjedna</span></label>
+            <label class="cip"><input type="radio" name="rok" value="Do mjesec dana"><span>Do mjesec dana</span></label>
+            <label class="cip"><input type="radio" name="rok" value="Nije hitno"><span>Nije hitno</span></label>
+          </div>
+        </fieldset>
+
+        <p class="greska" id="gr-5" role="alert"></p>
+      </section>
+
+      <!-- ============ KORAK 6: KONTAKT I SLANJE ============ -->
+      <section class="korak" data-korak="6" aria-labelledby="k6-naslov">
+        <h2 id="k6-naslov" tabindex="-1">Kontakt i slanje</h2>
+        <p class="opis">Provjerite sažetak i pošaljite validaciju. Javit ćemo vam se na upisani kontakt.</p>
+
+        <div class="dva">
+          <div class="polje">
+            <label for="kontakt_osoba">Ime i prezime kontakt osobe <span class="zv">*</span></label>
+            <input type="text" id="kontakt_osoba" name="kontakt_osoba" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="polje">
+            <label for="email">E-mail <span class="zv">*</span></label>
+            <input type="email" id="email" name="email" maxlength="120" inputmode="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="polje">
+          <label for="telefon">Telefon / WhatsApp <span class="zv">*</span></label>
+          <input type="tel" id="telefon" name="telefon" maxlength="40" autocomplete="tel" required>
+        </div>
+
+        <div class="polje">
+          <label for="napomena">Dodatne želje ili napomene <span class="op">(opcionalno)</span></label>
+          <textarea id="napomena" name="napomena" rows="3" maxlength="2000"></textarea>
+        </div>
+
+        <div class="zamka" aria-hidden="true">
+          <label for="web_stranica_potvrda">Ne ispunjavajte ovo polje</label>
+          <input type="text" id="web_stranica_potvrda" name="web_stranica_potvrda" tabindex="-1" autocomplete="off">
+        </div>
+
+        <h3 class="sek">Sažetak vaših odgovora</h3>
+        <div class="brief"><dl id="pregled-dl"></dl></div>
+
+        <label class="kvacica" id="gdpr-okvir"><input type="checkbox" id="gdpr" name="gdpr" required><span>Pristajem da NEXORA koristi moje podatke iz ovog obrasca za pripremu ponude i izradu web stranice te da me kontaktira u vezi s tim. Podatke ne dijelimo s trećima u marketinške svrhe, a privolu mogu povući u bilo kojem trenutku. <span class="zv">*</span></span></label>
+        <label class="kvacica" id="tocnost-okvir"><input type="checkbox" id="tocnost" name="tocnost" required><span>Potvrđujem da su upisani podaci i cjenik točni. <span class="zv">*</span></span></label>
+
+        <p class="greska" id="gr-6" role="alert"></p>
+      </section>
+
+      <div class="akcije" id="akcije">
+        <button type="button" class="btn btn-obrub" id="natrag" hidden>Natrag</button>
+        <button type="button" class="btn btn-glavni" id="dalje" style="margin-left:auto">Dalje</button>
+        <button type="submit" class="btn btn-glavni" id="posalji" style="margin-left:auto" hidden>
+          <span class="spinner" id="spinner" aria-hidden="true" hidden></span>
+          <span id="posalji-txt">Pošalji validaciju</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- ============ POTVRDA ============ -->
+    <section class="zavrsni" id="potvrda" hidden aria-labelledby="p-naslov" tabindex="-1">
+      <div class="ikona-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="p-naslov" tabindex="-1">Validacija je poslana.</h2>
+      <p class="opis">Hvala! Vaša prijava je zaprimljena. Spremite broj prijave — navedite ga ako nam naknadno šaljete cjenik ili dopune.</p>
+      <div class="ref"><span>Broj prijave</span><b id="ref-id">VAL-</b></div>
+      <div class="brief"><dl id="potvrda-dl"></dl></div>
+      <div class="z-gumbi">
+        <button type="button" class="btn btn-glavni" id="kopiraj-potvrda">Kopiraj sažetak</button>
+        <button type="button" class="btn btn-obrub" id="nova-prijava">Nova prijava</button>
+      </div>
+      <p class="status" id="status-potvrda" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ GREŠKA SLANJA ============ -->
+    <section class="zavrsni" id="neuspjeh" hidden aria-labelledby="n-naslov" tabindex="-1">
+      <div class="ikona-lose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16.5v.5"/><path d="M10.3 3.9L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+      <h2 id="n-naslov" tabindex="-1">Validacija NIJE poslana.</h2>
+      <p class="opis" id="neuspjeh-razlog"></p>
+      <p class="opis">Vaši odgovori su i dalje spremljeni u ovom pregledniku. Možete pokušati ponovno ili kopirati sažetak i poslati nam ga e-mailom.</p>
+      <div class="z-gumbi">
+        <button type="button" class="btn btn-glavni" id="ponovno-posalji">Pokušaj ponovno</button>
+        <button type="button" class="btn btn-obrub" id="kopiraj-neuspjeh">Kopiraj sažetak</button>
+        <button type="button" class="btn btn-obrub" id="natrag-na-obrazac">Natrag na obrazac</button>
+      </div>
+      <p class="status" id="status-neuspjeh" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    NEXORA · Podaci iz obrasca koriste se samo za pripremu vaše ponude i stranice.<br>
+    Odgovori se automatski spremaju samo u vašem pregledniku dok ih ne pošaljete.
+  </footer>
+</div>
+<p class="sr-only" id="najava" aria-live="polite"></p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
