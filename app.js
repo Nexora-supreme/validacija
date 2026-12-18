@@ -47,6 +47,9 @@
   function jeWebshop() { return tipStranice() === "Webshop / online narudžbe"; }
   function jeRezervacije() { return tipStranice() === "Stranica sa sustavom rezervacija / termina"; }
   function samoB2B() { return kupci() === "B2B"; }
+  function stranoTrziste() { var t = radio("trziste"); return t === "Druga članica EU" || t === "Izvan EU"; }
+  // RH B2C (i „oboje“): bazna cijena je obvezan stupac za svaku stavku
+  function rhB2C() { return radio("trziste") === "Hrvatska" && !samoB2B(); }
   function pravniOblik() {
     var p = radio("pravni_oblik");
     return p === "Drugo" ? (val("pravni_oblik_drugo") ? "Drugo: " + val("pravni_oblik_drugo") : "Drugo") : p;
@@ -109,6 +112,23 @@
 
     var t = radio("trziste");
     $("drzava-okvir").hidden = !(t === "Druga članica EU" || t === "Izvan EU");
+    $("ciljne-drzave-okvir").hidden = t !== "Hrvatska";
+
+    // Strana tržišta: bez hrvatskih baznih datuma, uz napomenu o valuti i formatu
+    var strano = stranoTrziste();
+    $("cjenik-strano-info").hidden = !strano || b2bRano();
+    $("cjenik-obvezan-rh").hidden = strano;
+    $("cjenik-obvezan-strano").hidden = !strano;
+    $("cjenik-pomoc-rh").hidden = strano;
+    $("cjenik-pomoc-strano").hidden = !strano;
+    $("cjenik-tekst-pomoc-rh").hidden = strano;
+    $("cjenik-tekst-pomoc-strano").hidden = !strano;
+    osvjeziOznakeCjenika(strano);
+
+    // Prigovori: za čisto B2B opcionalno
+    var b2bP = samoB2B();
+    $("prigovor-zv").hidden = b2bP;
+    $("prigovor-op").hidden = !b2bP;
 
     var w = radio("ima_web");
     $("web-okvir").hidden = !(w === "Da" || w === "Samo društvene mreže");
@@ -139,6 +159,16 @@
     if (n === "Tablica" && !$("cjenik-tijelo").children.length) { dodajRed(); dodajRed(); dodajRed(); }
   }
 
+  function b2bRano() { return samoB2B(); }
+  function osvjeziOznakeCjenika(strano) {
+    var cijena = strano ? "Maloprodajna cijena" : "Maloprodajna cijena (EUR)";
+    var bazna = strano ? "Bazna cijena" : "Bazna cijena (EUR)";
+    var th = document.querySelectorAll("#cjenik-tablica thead th");
+    if (th.length >= 5) { th[2].textContent = cijena; th[4].textContent = bazna; }
+    $("cjenik-tijelo").querySelectorAll('td[data-c-stupac="cijena"]').forEach(function (td) { td.setAttribute("data-l", cijena); });
+    $("cjenik-tijelo").querySelectorAll('td[data-c-stupac="bazna"]').forEach(function (td) { td.setAttribute("data-l", bazna); });
+  }
+
   /* ---------- Tablica cjenika ---------- */
   function dodajRed(podaci) {
     redniBroj++;
@@ -147,9 +177,9 @@
     tr.innerHTML =
       '<td class="rb"></td>' +
       '<td data-l="Naziv usluge / proizvoda"><input type="text" maxlength="160" data-c="naziv" aria-label="Naziv usluge ili proizvoda"></td>' +
-      '<td data-l="Maloprodajna cijena (EUR)"><input type="text" inputmode="decimal" maxlength="14" data-c="cijena" aria-label="Maloprodajna cijena u eurima"></td>' +
+      '<td data-l="Maloprodajna cijena (EUR)" data-c-stupac="cijena"><input type="text" inputmode="decimal" maxlength="14" data-c="cijena" aria-label="Maloprodajna cijena"></td>' +
       '<td data-l="Posebni oblik prodaje"><select data-c="posebni" aria-label="Posebni oblik prodaje"><option value="NE">NE</option><option value="DA">DA</option></select></td>' +
-      '<td data-l="Bazna cijena (EUR)"><input type="text" inputmode="decimal" maxlength="14" data-c="bazna" aria-label="Bazna cijena u eurima"></td>' +
+      '<td data-l="Bazna cijena (EUR)" data-c-stupac="bazna"><input type="text" inputmode="decimal" maxlength="14" data-c="bazna" aria-label="Bazna cijena u eurima"></td>' +
       '<td class="akc"><button type="button" class="ukloni" aria-label="Ukloni stavku" title="Ukloni stavku">×</button></td>';
     if (podaci) {
       tr.querySelector('[data-c="naziv"]').value = podaci.naziv || "";
@@ -166,6 +196,7 @@
     tr.setAttribute("data-id", String(id));
     $("cjenik-tijelo").appendChild(tr);
     prenumeriraj();
+    osvjeziOznakeCjenika(stranoTrziste());
     return tr;
   }
   function prenumeriraj() {
@@ -181,6 +212,18 @@
       };
     }).filter(function (s) { return s.naziv || s.cijena || s.bazna; });
   }
+  // Bazna cijena za izlaz: upisana ručno ili (ako je prazna i nije posebna ponuda) jednaka maloprodajnoj
+  function baznaStavke(x) {
+    if (x.bazna) return { baznaCijena: x.bazna, baznaIzvor: "upisana" };
+    if (x.posebni !== "DA" && x.cijena) return { baznaCijena: x.cijena, baznaIzvor: "jednaka_maloprodajnoj" };
+    return { baznaCijena: "", baznaIzvor: "nije_navedena" };
+  }
+  function stavkeCjenikaIzlaz() {
+    return stavkeCjenika().map(function (x) {
+      var b = baznaStavke(x);
+      return { naziv: x.naziv, cijena: x.cijena, posebni: x.posebni, bazna: b.baznaCijena, baznaCijena: b.baznaCijena, baznaIzvor: b.baznaIzvor };
+    });
+  }
   function brojOk(s) { return /^\d{1,7}([.,]\d{1,2})?$/.test(s.replace(/\s|€|eur/gi, "")); }
 
   function cjenikTekst() {
@@ -188,8 +231,11 @@
     if (n === "Tablica") {
       var s = stavkeCjenika();
       if (!s.length) return "";
+      var valuta = stranoTrziste() ? "" : " EUR";
       return s.map(function (x, i) {
-        return (i + 1) + ". " + (x.naziv || "(bez naziva)") + " — " + (x.cijena || "?") + " EUR; posebni oblik prodaje: " + x.posebni + "; bazna cijena: " + (x.bazna || "—") + (x.bazna ? " EUR" : "");
+        var b = baznaStavke(x);
+        var bt = b.baznaCijena ? b.baznaCijena + valuta + (b.baznaIzvor === "jednaka_maloprodajnoj" ? " (jednaka maloprodajnoj cijeni na referentni dan)" : "") : "—";
+        return (i + 1) + ". " + (x.naziv || "(bez naziva)") + " — " + (x.cijena || "?") + valuta + "; posebni oblik prodaje: " + x.posebni + "; bazna cijena: " + bt;
       }).join("\n");
     }
     if (n === "Zalijepljeni tekst") return val("cjenik_tekst");
@@ -366,7 +412,7 @@
             if (!x.cijena) p.push("• Stavka " + br + ": upišite maloprodajnu cijenu u eurima.");
             else if (!brojOk(x.cijena)) p.push("• Stavka " + br + ": cijena mora biti broj, npr. 25 ili 25,50.");
             if (x.bazna && !brojOk(x.bazna)) p.push("• Stavka " + br + ": bazna cijena mora biti broj.");
-            if (x.posebni === "DA" && !x.bazna) p.push("• Stavka " + br + ": za posebni oblik prodaje (DA) upišite baznu cijenu.");
+            if (x.posebni === "DA" && !x.bazna) p.push("• Stavka " + br + ": za posebni oblik prodaje (DA) upišite baznu cijenu ručno.");
           });
         }
         if (nac === "Zalijepljeni tekst") trazi(val("cjenik_tekst").length >= 3, "• Zalijepite tekst cjenika.", $("cjenik_tekst"));
@@ -383,7 +429,7 @@
       if (oib && radio("trziste") === "Hrvatska") trazi(/^\d{11}$/.test(oib), "• OIB u Hrvatskoj ima točno 11 znamenki.", $("oib"));
       trazi(val("sjediste"), "• Upišite sjedište / poslovnu adresu.", $("sjediste"));
       var pe = val("prigovor_email");
-      if (!kasnije) trazi(pe, "• Upišite e-mail za pisane prigovore.", $("prigovor_email"));
+      if (!kasnije && !samoB2B()) trazi(pe, "• Upišite e-mail za pisane prigovore.", $("prigovor_email"));
       if (pe) trazi(emailOk(pe), "• E-mail za pisane prigovore nije ispravan.", $("prigovor_email"));
       trazi(val("javni_kontakt"), "• Upišite javni telefon ili e-mail za stranicu.", $("javni_kontakt"));
       if (jeWebshop()) {
@@ -391,14 +437,15 @@
         trazi(val("ws_dostava"), "• Webshop: upišite načine, rokove i cijene dostave.", $("ws_dostava"));
         trazi(val("ws_placanje"), "• Webshop: upišite prihvaćene načine plaćanja.", $("ws_placanje"));
         trazi(radio("ws_jedinicne"), "• Webshop: označite prodajete li robu koja se mjeri (kg, l, m).");
+        trazi(radio("ws_velicina"), "• Webshop: odaberite veličinu poslovanja.");
       }
     }
     if (n === 6) {
       trazi(val("kontakt_osoba"), "• Upišite ime i prezime kontakt osobe.", $("kontakt_osoba"));
       trazi(emailOk(val("email")), "• Upišite ispravan e-mail.", $("email"));
       trazi(val("telefon").replace(/\D/g, "").length >= 6, "• Upišite telefon.", $("telefon"));
-      trazi($("gdpr").checked, "• Za slanje je potrebna privola za obradu podataka.", $("gdpr"));
-      trazi($("tocnost").checked, "• Potvrdite da su podaci i cjenik točni.", $("tocnost"));
+      trazi($("gdpr").checked, "• Za slanje je potrebno potvrditi da ste upoznati s obradom podataka.", $("gdpr"));
+      trazi($("tocnost").checked, "• Potvrdite da su upisani podaci točni te da ćete dopune i cjenik dostaviti prije objave.", $("tocnost"));
     }
     return greska(n, p, fokus);
   }
@@ -415,6 +462,7 @@
       detalji_djelatnosti: {},
       trziste: radio("trziste"),
       drzava: val("drzava"),
+      ciljne_drzave: radio("trziste") === "Hrvatska" ? val("ciljne_drzave") : "",
       kupci: kupci(),
       tip_stranice: tipStranice(),
       ima_web: radio("ima_web"),
@@ -423,7 +471,7 @@
       cjenik: {
         obvezan: !samoB2B(),
         nacin: radio("cjenik_nacin"),
-        stavke: radio("cjenik_nacin") === "Tablica" ? stavkeCjenika() : [],
+        stavke: radio("cjenik_nacin") === "Tablica" ? stavkeCjenikaIzlaz() : [],
         tekst: radio("cjenik_nacin") === "Zalijepljeni tekst" ? val("cjenik_tekst") : "",
         napomena: val("cjenik_napomena")
       },
@@ -434,9 +482,9 @@
       },
       webshop: jeWebshop() ? {
         opci_uvjeti: radio("ws_uvjeti"), povrat_14_dana: val("ws_povrat"), dostava: val("ws_dostava"),
-        placanje: val("ws_placanje"), jedinicne_cijene: radio("ws_jedinicne"), velicina: radio("ws_velicina")
+        placanje: val("ws_placanje"), jedinicne_cijene: radio("ws_jedinicne"), komercijalno_jamstvo: radio("ws_jamstvo"), velicina: radio("ws_velicina")
       } : null,
-      rezervacije: jeRezervacije() ? { otkazivanje: val("rez_otkaz"), placanje: val("rez_placanje") } : null,
+      rezervacije: jeRezervacije() ? { opci_uvjeti_rezervacije: radio("rez_uvjeti"), otkazivanje: val("rez_otkaz"), placanje: val("rez_placanje") } : null,
       funkcije: dinamickiKes.funkcije || checks("funkcije"),
       vizuali: dinamickiKes.vizuali || checks("vizuali"),
       kolacici: radio("kolacici"),
@@ -479,6 +527,7 @@
     dodaj("Čime se bave", d.cime);
     Object.keys(d.detalji_djelatnosti).forEach(function (k) { dodaj(k, d.detalji_djelatnosti[k]); });
     dodaj("Tržište", trzisteTekst());
+    dodaj("Ciljne države kupaca", d.ciljne_drzave);
     dodaj("Tip kupaca", d.kupci);
     dodaj("Tip stranice", d.tip_stranice);
     dodaj("Postojeća stranica", d.ima_web + (d.web_url ? " — " + d.web_url : ""));
@@ -503,9 +552,11 @@
       dodaj("Webshop — dostava", d.webshop.dostava);
       dodaj("Webshop — plaćanje", d.webshop.placanje);
       dodaj("Webshop — roba koja se mjeri (jedinične cijene)", d.webshop.jedinicne_cijene);
+      dodaj("Webshop — komercijalno jamstvo trajnosti", d.webshop.komercijalno_jamstvo);
       dodaj("Webshop — veličina poslovanja", d.webshop.velicina);
     }
     if (d.rezervacije) {
+      dodaj("Rezervacije — opći uvjeti rezervacije", d.rezervacije.opci_uvjeti_rezervacije);
       dodaj("Rezervacije — otkazivanje", d.rezervacije.otkazivanje);
       dodaj("Rezervacije — plaćanje", d.rezervacije.placanje);
     }

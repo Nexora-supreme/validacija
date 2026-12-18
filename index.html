@@ -192,6 +192,12 @@
             <label class="izbor"><input type="radio" name="trziste" value="Druga članica EU"><span class="ozn"></span><span><span class="t">Druga članica EU</span><span class="d">Npr. Slovenija, Njemačka, Austrija, Italija</span></span></label>
             <label class="izbor"><input type="radio" name="trziste" value="Izvan EU"><span class="ozn"></span><span><span class="t">Izvan EU</span><span class="d">Npr. Švicarska, UK, SAD, BiH, Srbija</span></span></label>
           </div>
+          <p class="pomoc" id="trziste-targeting-napomena">Ako ste hrvatski subjekt, ali se aktivno obraćate kupcima u drugim državama (npr. Njemačka, Austrija, Švicarska, UK, SAD), navedite te ciljne države — pravila se provjeravaju i za države kupaca.</p>
+          <div class="polje uvjet" id="ciljne-drzave-okvir" hidden>
+            <label for="ciljne_drzave">Ciljne države kupaca <span class="op">(opcionalno)</span></label>
+            <input type="text" id="ciljne_drzave" name="ciljne_drzave" maxlength="200">
+            <p class="pomoc">Samo ako se aktivno obraćate kupcima izvan Hrvatske, npr. DE, AT, CH, UK, SAD.</p>
+          </div>
           <div class="polje uvjet" id="drzava-okvir" hidden>
             <label for="drzava">U kojoj državi poslujete i kojim se kupcima obraćate? <span class="zv">*</span></label>
             <input type="text" id="drzava" name="drzava" maxlength="120">
@@ -251,7 +257,12 @@
 
         <div class="info-okvir" id="cjenik-obvezan-info">
           <b>Cjenik je obvezan dio svake stranice za potrošače.</b>
-          Upišite usluge ili proizvode s cijenama u eurima. Ako je neka stavka na akciji ili posebnoj ponudi, označite „DA“ i upišite baznu cijenu.
+          <span id="cjenik-obvezan-rh">Upišite usluge ili proizvode s cijenama u eurima. Bazna cijena je obvezan podatak za <b>svaku</b> stavku. Ako se cijena nije mijenjala od referentnog datuma, baznu cijenu možete ostaviti praznom — tada se automatski vodi kao <b>jednaka maloprodajnoj cijeni na referentni dan</b>. Ako je stavka na akciji ili posebnoj ponudi, označite „DA“ i baznu cijenu <b>obvezno upišite ručno</b>.</span>
+          <span id="cjenik-obvezan-strano" hidden>Upišite usluge ili proizvode s cijenama. Ako je neka stavka na akciji ili posebnoj ponudi, označite „DA“ i upišite cijenu prije sniženja.</span>
+        </div>
+        <div class="info-okvir" id="cjenik-strano-info" hidden>
+          <b>Strano tržište.</b>
+          Valuta i format cjenika prilagođavaju se propisima države u kojoj poslujete i država vaših kupaca. Upišite cijene u valuti koju koristite i navedite je u napomeni uz cjenik ako nije euro.
         </div>
         <div class="info-okvir b2b" id="cjenik-b2b-info" hidden>
           <b>Označili ste da radite isključivo s firmama (B2B).</b>
@@ -284,18 +295,20 @@
               <tbody id="cjenik-tijelo"></tbody>
             </table>
           </div>
-          <p class="pomoc">Posebni oblik prodaje = akcija, sniženje ili posebna ponuda. Bazna cijena je cijena koja je vrijedila 10. 9. 2026. (za hranu, piće, kozmetiku i proizvode za kućanstvo 2. 5. 2025.), odnosno cijena na dan kad ste uslugu prvi put ponudili ako je to bilo kasnije.</p>
+          <p class="pomoc" id="cjenik-pomoc-rh">Posebni oblik prodaje = akcija, sniženje ili posebna ponuda. Bazna cijena je cijena koja je vrijedila 10. 9. 2026. (za hranu, piće, kozmetiku i proizvode za kućanstvo 2. 5. 2025.), odnosno cijena na dan kad ste uslugu prvi put ponudili ako je to bilo kasnije. Bazna cijena navodi se za svaku stavku: ako je niste mijenjali, ostavite polje prazno i vodit će se kao jednaka maloprodajnoj cijeni na referentni dan; kod posebnog oblika prodaje (DA) upišite je ručno.</p>
+          <p class="pomoc" id="cjenik-pomoc-strano" hidden>Posebni oblik prodaje = akcija, sniženje ili posebna ponuda. Ako je stavka na posebnoj ponudi (DA), upišite cijenu prije sniženja. Valuta i format cjenika prilagođavaju se propisima države u kojoj poslujete i država vaših kupaca.</p>
           <button type="button" class="btn btn-obrub mali" id="dodaj-red">+ Dodaj stavku</button>
         </div>
 
         <div class="polje" id="cjenik-tekst-okvir" hidden>
           <label for="cjenik_tekst">Zalijepite tekst cjenika <span class="zv">*</span></label>
           <textarea id="cjenik_tekst" name="cjenik_tekst" rows="8" maxlength="20000"></textarea>
-          <p class="pomoc">Za svaku stavku navedite naziv i cijenu u eurima, a za akcije i baznu cijenu. Mi ćemo ga pretvoriti u urednu tablicu i poslati vam na potvrdu.</p>
+          <p class="pomoc" id="cjenik-tekst-pomoc-rh">Za svaku stavku navedite naziv i cijenu u eurima te baznu cijenu za svaku stavku. Ako se cijena nije mijenjala od referentnog datuma, baznu cijenu ne morate navoditi — vodit će se kao jednaka maloprodajnoj cijeni na referentni dan. Za akcije i posebne ponude baznu cijenu obvezno navedite. Mi ćemo ga pretvoriti u urednu tablicu i poslati vam na potvrdu.</p>
+          <p class="pomoc" id="cjenik-tekst-pomoc-strano" hidden>Za svaku stavku navedite naziv i cijenu, a za akcije i posebne ponude i cijenu prije sniženja. Valuta i format cjenika prilagođavaju se propisima države u kojoj poslujete i država vaših kupaca. Mi ćemo ga pretvoriti u urednu tablicu i poslati vam na potvrdu.</p>
         </div>
 
         <div class="info-okvir" id="cjenik-naknadno-okvir" hidden>
-          U redu. Nakon slanja obrasca pošaljite cjenik (fotografiju, PDF ili tekst) na e-mail koji ćete upisati u zadnjem koraku, uz broj prijave koji ćete dobiti. <b>Stranica ne može ići u objavu dok cjenik ne stigne.</b>
+          U redu. Nakon slanja obrasca pošaljite cjenik (fotografiju, PDF ili tekst) na <b>office@nexora-supreme.com</b>, uz broj prijave koji ćete dobiti. <b>Stranica ne može ići u objavu dok cjenik ne stigne.</b>
         </div>
 
         <div class="polje">
@@ -358,7 +371,7 @@
 
         <div class="dva">
           <div class="polje">
-            <label for="prigovor_email">E-mail za pisane prigovore potrošača <span class="zv">*</span></label>
+            <label for="prigovor_email">E-mail za pisane prigovore potrošača <span class="zv" id="prigovor-zv">*</span><span class="op" id="prigovor-op" hidden>(opcionalno za poslovanje samo s firmama)</span></label>
             <input type="email" id="prigovor_email" name="prigovor_email" maxlength="120" inputmode="email" autocomplete="email">
             <p class="pomoc">Na tu adresu kupci šalju pisani prigovor; odgovoriti treba najkasnije u 15 dana.</p>
           </div>
@@ -408,10 +421,20 @@
               <label class="cip"><input type="radio" name="ws_jedinicne" value="Ne"><span>Ne</span></label>
             </div></fieldset>
 
-          <fieldset><legend>Veličina poslovanja <span class="op">(zbog pravila pristupačnosti webshopa)</span></legend>
+          <p class="pomoc" id="ws-roba-csv-napomena">Ako prodajete robu, u strojno čitljivom cjeniku (CSV) po NN 132/2026 za svaki proizvod trebaju biti i šifra, marka, neto količina i barkod, ako postoje.</p>
+
+          <fieldset><legend>Nudite li dodatno komercijalno jamstvo trajnosti? <span class="op">(radi usklađene EU etikete)</span></legend>
             <div class="cipovi">
-              <label class="cip"><input type="radio" name="ws_velicina" value="Manje od 10 zaposlenih"><span>Manje od 10 zaposlenih</span></label>
-              <label class="cip"><input type="radio" name="ws_velicina" value="10 ili više zaposlenih"><span>10 ili više zaposlenih</span></label>
+              <label class="cip"><input type="radio" name="ws_jamstvo" value="DA"><span>DA</span></label>
+              <label class="cip"><input type="radio" name="ws_jamstvo" value="NE"><span>NE</span></label>
+              <label class="cip"><input type="radio" name="ws_jamstvo" value="Nije primjenjivo"><span>Nije primjenjivo</span></label>
+            </div></fieldset>
+
+          <fieldset><legend>Veličina poslovanja <span class="zv">*</span> <span class="op">(zbog pravila pristupačnosti webshopa)</span></legend>
+            <p class="pomoc">Mikro subjekt je onaj koji ima manje od 10 zaposlenih i godišnji prihod ili aktivu do 2 milijuna eura.</p>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="ws_velicina" value="Mikro (< 10 zaposlenih i godišnji prihod/aktiva ≤ 2 mil. €)"><span>Mikro (&lt; 10 zaposlenih i godišnji prihod/aktiva ≤ 2 mil. €)</span></label>
+              <label class="cip"><input type="radio" name="ws_velicina" value="Veće (≥ 10 zaposlenih ili prihod/aktiva > 2 mil. €)"><span>Veće (≥ 10 zaposlenih ili prihod/aktiva &gt; 2 mil. €)</span></label>
               <label class="cip"><input type="radio" name="ws_velicina" value="Ne znam"><span>Ne znam</span></label>
             </div></fieldset>
         </div>
@@ -419,6 +442,12 @@
         <!-- Rezervacije -->
         <div class="blok-rez" id="rezervacije-blok" hidden>
           <p class="grana-naslov">Uvjeti rezervacija / termina</p>
+          <fieldset><legend>Imate li već opće uvjete rezervacije?</legend>
+            <div class="cipovi">
+              <label class="cip"><input type="radio" name="rez_uvjeti" value="DA"><span>DA</span></label>
+              <label class="cip"><input type="radio" name="rez_uvjeti" value="NE"><span>NE</span></label>
+              <label class="cip"><input type="radio" name="rez_uvjeti" value="Treba izraditi"><span>Treba izraditi</span></label>
+            </div></fieldset>
           <div class="dva">
             <div class="polje">
               <label for="rez_otkaz">Uvjeti otkazivanja i izmjene <span class="op">(opcionalno)</span></label>
@@ -542,8 +571,8 @@
         <h3 class="sek">Sažetak vaših odgovora</h3>
         <div class="brief"><dl id="pregled-dl"></dl></div>
 
-        <label class="kvacica" id="gdpr-okvir"><input type="checkbox" id="gdpr" name="gdpr" required><span>Pristajem da NEXORA koristi moje podatke iz ovog obrasca za pripremu ponude i izradu web stranice te da me kontaktira u vezi s tim. Podatke ne dijelimo s trećima u marketinške svrhe, a privolu mogu povući u bilo kojem trenutku. <span class="zv">*</span></span></label>
-        <label class="kvacica" id="tocnost-okvir"><input type="checkbox" id="tocnost" name="tocnost" required><span>Potvrđujem da su upisani podaci i cjenik točni. <span class="zv">*</span></span></label>
+        <label class="kvacica" id="gdpr-okvir"><input type="checkbox" id="gdpr" name="gdpr" required><span>Upoznat/a sam s obradom podataka: NEXORA (kontakt: office@nexora-supreme.com) obrađuje moje podatke iz ovog obrasca isključivo radi pripreme ponude, izrade web stranice i kontakta u vezi s upitom (čl. 6. st. 1. t. (b) GDPR-a). Podatke ne dijelimo u marketinške svrhe, čuvamo ih koliko je nužno za upit/suradnju, a prava (uvid, ispravak, brisanje, pritužba AZOP-u) mogu ostvariti javljanjem na navedeni e-mail. <span class="zv">*</span></span></label>
+        <label class="kvacica" id="tocnost-okvir"><input type="checkbox" id="tocnost" name="tocnost" required><span>Potvrđujem da su svi upisani podaci točni te da ću eventualne dopune i cjenik dostaviti prije objave stranice. <span class="zv">*</span></span></label>
 
         <p class="greska" id="gr-6" role="alert"></p>
       </section>
@@ -588,7 +617,7 @@
   </main>
 
   <footer>
-    NEXORA · Podaci iz obrasca koriste se samo za pripremu vaše ponude i stranice.<br>
+    NEXORA · Podatke iz obrasca obrađujemo isključivo radi pripreme ponude, izrade web stranice i kontakta u vezi s upitom. Kontakt za ostvarivanje prava: office@nexora-supreme.com<br>
     Odgovori se automatski spremaju samo u vašem pregledniku dok ih ne pošaljete.
   </footer>
 </div>
