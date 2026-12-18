@@ -269,10 +269,33 @@
     return { v: VERZIJA, korak: korak, polja: polja, grupe: grupe, cjenik: tablica, vrijeme: Date.now() };
   }
 
+  // Ima li nacrt stvarni sadržaj (barem jedan unos, odabir, redak cjenika ili pomak na kasniji korak)?
+  function imaSadrzaj(s) {
+    if (!s) return false;
+    if ((parseInt(s.korak, 10) || 1) > 1) return true;
+    var k;
+    for (k in (s.polja || {})) { if (String(s.polja[k] || "").trim()) return true; }
+    // zadani odabiri koje obrazac sam postavlja ne računaju se kao korisnikov unos
+    var zadano = { cjenik_nacin: "Tablica", kolacici: "Samo nužni kolačići (preporuka, bez obavijesti o kolačićima)" };
+    for (k in (s.grupe || {})) {
+      var g = s.grupe[k] || [];
+      if (!g.length) continue;
+      if (zadano[k] !== undefined && g.length === 1 && g[0] === zadano[k]) continue;
+      return true;
+    }
+    return (s.cjenik || []).some(function (r) {
+      return String(r.naziv || "").trim() || String(r.cijena || "").trim() || String(r.bazna || "").trim() || r.posebni === "DA";
+    });
+  }
+  var nacrtAktivan = false; // status "Nacrt spremljen" tek nakon stvarnog unosa ili vraćenog nacrta
+
   function spremi() {
     if (poslano) return;
     try {
-      localStorage.setItem(KLJUC, JSON.stringify(skupiStanje()));
+      var stanje = skupiStanje();
+      if (!nacrtAktivan && !imaSadrzaj(stanje)) return; // prazan obrazac: ništa ne spremamo i ne prikazujemo status
+      nacrtAktivan = true;
+      localStorage.setItem(KLJUC, JSON.stringify(stanje));
       var n = $("nacrt");
       var d = new Date();
       n.textContent = "Nacrt spremljen · " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
@@ -288,6 +311,7 @@
     var s;
     try { s = JSON.parse(raw); } catch (e) { return false; }
     if (!s || s.v !== VERZIJA) return false;
+    if (!imaSadrzaj(s)) { obrisiNacrt(); return false; } // prazan stari nacrt ne računa se kao vraćeni nacrt
     Object.keys(s.polja || {}).forEach(function (ime) {
       var el = forma.elements[ime];
       if (el && el.tagName !== undefined && "value" in el) el.value = s.polja[ime];
@@ -372,11 +396,20 @@
     g.textContent = poruke.join("\n");
     g.classList.add("vid");
     if (fokus) {
-      try { fokus.scrollIntoView({ behavior: "smooth", block: "center" }); if (fokus.focus) fokus.focus({ preventScroll: true }); } catch (e) {}
+      try { pomakniOdmah(fokus); if (fokus.focus) fokus.focus({ preventScroll: true }); } catch (e) {}
     } else {
-      g.scrollIntoView({ behavior: "smooth", block: "center" });
+      pomakniOdmah(g);
     }
     return false;
+  }
+  // Pomicanje bez animacije (html ima scroll-behavior: smooth): glatko pomicanje nakon greške
+  // može trajati i pomaknuti gumb između mousedown i mouseup pa klik mišem ne okine.
+  function pomakniOdmah(el) {
+    var de = document.documentElement;
+    var prije = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    el.scrollIntoView({ block: "center" });
+    de.style.scrollBehavior = prije;
   }
   function oznaci(el, lose) { if (el) el.classList.toggle("lose-polje", !!lose); }
   function emailOk(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
@@ -705,7 +738,16 @@
     if (korak === UKUPNO) nacrtajPregled("pregled-dl");
     spremiOdgodjeno();
   });
-  forma.addEventListener("submit", function (e) { e.preventDefault(); posalji(); });
+  var zadnjeSlanje = 0;
+  function pokreniSlanje() {
+    var t = Date.now();
+    if (t - zadnjeSlanje < 400) return; // isti klik ne smije pokrenuti slanje dvaput (click + submit)
+    zadnjeSlanje = t;
+    posalji();
+  }
+  forma.addEventListener("submit", function (e) { e.preventDefault(); pokreniSlanje(); });
+  // Rezervni put: klik mišem/dodir na gumb šalje i ako submit događaj izostane.
+  $("posalji").addEventListener("click", function () { if (korak === UKUPNO) pokreniSlanje(); });
 
   $("dodaj-red").addEventListener("click", function () {
     var tr = dodajRed();
@@ -729,6 +771,8 @@
     dinamickiKes = { funkcije: null, vizuali: null };
     osvjeziGrane(); osvjeziOpcije(); osvjeziUvjete();
     $("nacrt").classList.remove("vid");
+    $("nacrt").textContent = "";
+    nacrtAktivan = false;
     $("vraceno").hidden = true;
     document.querySelectorAll(".greska").forEach(function (g) { g.classList.remove("vid"); });
     prikazi(1, true);
@@ -757,6 +801,7 @@
   var vraceno = vrati();
   if (!vraceno) { osvjeziGrane(); osvjeziOpcije(); osvjeziUvjete(); }
   if (vraceno) {
+    nacrtAktivan = true;
     $("vraceno").hidden = false;
     $("nacrt").textContent = "Nacrt spremljen";
     $("nacrt").classList.add("vid");

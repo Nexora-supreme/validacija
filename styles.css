@@ -189,3 +189,27 @@ table.cjenik input,table.cjenik select{min-height:44px;padding:.5rem .6rem}
 .status{margin-top:.8rem;color:var(--ok);min-height:1.4rem}
 .status.lose{color:var(--err)}
 footer{color:var(--soft);font-size:.85rem;text-align:center;padding:1.6rem 0 2.2rem}
+
+/* Mobitel: kompaktan hero da se 1. korak i prvo polje vide iznad pregiba (QA 18. 12. 2026.) */
+@media (max-width: 640px){
+  .top{padding:.6rem 0 .2rem}
+  .oznaka-v{font-size:.68rem;padding:.28rem .6rem}
+  .hero{padding:.7rem 0 .8rem;gap:.6rem}
+  .nad{font-size:.7rem;margin-bottom:.4rem}
+  .hero h1{font-size:1.6rem;line-height:1.1}
+  .hero .uvod{font-size:.9rem;line-height:1.4;margin:.5rem 0 0}
+  .hero-info{grid-template-columns:repeat(3,1fr);gap:.4rem}
+  .hero-info div{flex-direction:column;align-items:flex-start;gap:.3rem;padding:.45rem .5rem;border-radius:12px;font-size:.72rem;line-height:1.3}
+  .hero-info .n{width:22px;height:22px;border-radius:7px;font-size:.72rem}
+  .kartica{padding:1rem .9rem 1.3rem;border-radius:20px}
+  .napredak{margin-bottom:.9rem}
+  .napredak-red{margin-bottom:.45rem}
+  .tocke{margin-top:.45rem}
+  .nacrt-red{margin-top:.35rem;min-height:1.4rem}
+  .korak h2{font-size:1.35rem}
+  .korak .opis{margin-bottom:1rem}
+}
+@media (max-width:360px){
+  .hero h1{font-size:1.45rem}
+  .hero-info div{font-size:.68rem;padding:.4rem .4rem}
+}
