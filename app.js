@@ -144,21 +144,37 @@
     $("cjenik-b2b-info").hidden = !b2b;
     $("cjenik-preskoci-izbor").hidden = !b2b;
     $("cjenik-zv").hidden = b2b;
+    // Cjenik — glavni izbor: "Unijet ću cjenik sada" (tablica ili tekst) ili "Poslat ću naknadno"
+    var gl = radio("cjenik_glavni");
+    var nn = radio("cjenik_nacin");
+    if (cjenikGlavniKlik && gl === "Unijet ću cjenik sada" && nn !== "Tablica" && nn !== "Zalijepljeni tekst") {
+      // zadnji korišteni način unosa, inače tablica
+      var zadnji = zadnjiUnosCjenika === "Zalijepljeni tekst" ? "Zalijepljeni tekst" : "Tablica";
+      var zr = forma.querySelector('input[name="cjenik_nacin"][value="' + zadnji + '"]');
+      if (zr) { zr.checked = true; nn = zadnji; }
+    }
     if (!b2b && radio("cjenik_nacin") === "Preskačem (samo B2B)") {
       var ps = forma.querySelector('input[name="cjenik_nacin"][value="Preskačem (samo B2B)"]');
       if (ps) ps.checked = false;
     }
     var n = radio("cjenik_nacin");
-    if (!n && !b2b) {
-      var tab = forma.querySelector('input[name="cjenik_nacin"][value="Tablica"]');
-      if (tab) { tab.checked = true; n = "Tablica"; }
+    if (n === "Tablica" || n === "Zalijepljeni tekst") {
+      zadnjiUnosCjenika = n;
+      var gs = forma.querySelector('input[name="cjenik_glavni"]');
+      if (gs) gs.checked = true;
+    } else {
+      var gs2 = forma.querySelector('input[name="cjenik_glavni"]');
+      if (gs2) gs2.checked = false;
     }
+    $("cjenik-podizbor").hidden = !(n === "Tablica" || n === "Zalijepljeni tekst");
     $("cjenik-tablica-okvir").hidden = n !== "Tablica";
     $("cjenik-tekst-okvir").hidden = n !== "Zalijepljeni tekst";
     $("cjenik-naknadno-okvir").hidden = n !== "Poslat ću naknadno";
     if (n === "Tablica" && !$("cjenik-tijelo").children.length) { dodajRed(); dodajRed(); dodajRed(); }
   }
 
+  var zadnjiUnosCjenika = "Tablica";
+  var cjenikGlavniKlik = false;
   function b2bRano() { return samoB2B(); }
   function osvjeziOznakeCjenika(strano) {
     var cijena = strano ? "Maloprodajna cijena" : "Maloprodajna cijena (EUR)";
@@ -276,7 +292,7 @@
     var k;
     for (k in (s.polja || {})) { if (String(s.polja[k] || "").trim()) return true; }
     // zadani odabiri koje obrazac sam postavlja ne računaju se kao korisnikov unos
-    var zadano = { cjenik_nacin: "Tablica", kolacici: "Samo nužni kolačići (preporuka, bez obavijesti o kolačićima)" };
+    var zadano = { kolacici: "Samo nužni kolačići (preporuka, bez obavijesti o kolačićima)" };
     for (k in (s.grupe || {})) {
       var g = s.grupe[k] || [];
       if (!g.length) continue;
@@ -423,7 +439,6 @@
       trazi(radio("pravni_oblik"), "• Odaberite pravni oblik.");
       if (radio("pravni_oblik") === "Drugo") trazi(val("pravni_oblik_drugo"), "• Navedite pravni oblik.", $("pravni_oblik_drugo"));
       trazi(djelatnost(), "• Odaberite čime se bavite.");
-      trazi(val("cime"), "• Ukratko opišite čime se bavite.", $("cime"));
     }
     if (n === 2) {
       trazi(radio("trziste"), "• Odaberite tržište / državu poslovanja.");
@@ -435,7 +450,7 @@
     if (n === 3) {
       var nac = radio("cjenik_nacin");
       if (!samoB2B()) {
-        trazi(nac && nac !== "Preskačem (samo B2B)", "• Odaberite kako želite unijeti obvezni cjenik.");
+        trazi(nac && nac !== "Preskačem (samo B2B)", "• Odaberite: „Unijet ću cjenik sada“ ili „Poslat ću cjenik naknadno“.");
         if (nac === "Tablica") {
           var s = stavkeCjenika();
           trazi(s.length > 0, "• Upišite barem jednu stavku cjenika.");
@@ -484,6 +499,15 @@
   }
 
   /* ---------- Podaci i sažetak ---------- */
+  // Stil + paleta + font spojeni u polje "stil" kako Apps Script (sažetak i tablica) ništa ne izgubi.
+  function stilZaSlanje() {
+    var d = [];
+    if (radio("stil")) d.push(radio("stil"));
+    if (radio("paleta")) d.push("Paleta boja: " + radio("paleta"));
+    if (radio("font")) d.push("Stil teksta: " + radio("font"));
+    return d.join(" | ");
+  }
+
   function skupiPodatke() {
     zapamtiDinamicke();
     var d = {
@@ -523,7 +547,10 @@
       kolacici: radio("kolacici"),
       recenzije: radio("recenzije"),
       recenzije_izvor: val("recenzije_izvor"),
-      stil: radio("stil"),
+      stil: stilZaSlanje(),
+      stil_stranice: radio("stil"),
+      paleta_boja: radio("paleta"),
+      stil_fonta: radio("font"),
       fotografije: radio("fotografije"),
       uzori: [val("uzor1"), val("uzor2")].filter(Boolean),
       rok: radio("rok"),
@@ -597,7 +624,9 @@
     dodaj("Vizuali", d.vizuali);
     dodaj("Kolačići", d.kolacici);
     dodaj("Recenzije", d.recenzije + (d.recenzije_izvor ? " — " + d.recenzije_izvor : ""));
-    dodaj("Stil", d.stil);
+    dodaj("Stil", d.stil_stranice);
+    dodaj("Paleta boja", d.paleta_boja);
+    dodaj("Stil teksta / tipografija", d.stil_fonta);
     dodaj("Fotografije", d.fotografije);
     dodaj("Uzori", d.uzori);
     dodaj("Rok", d.rok);
@@ -732,6 +761,7 @@
   forma.addEventListener("input", function () { spremiOdgodjeno(); });
   forma.addEventListener("change", function (e) {
     var n = e.target && e.target.name;
+    cjenikGlavniKlik = n === "cjenik_glavni";
     if (n === "djelatnost") { osvjeziGrane(); zapamtiDinamicke(); dinamickiKes = { funkcije: null, vizuali: null }; osvjeziOpcije(); }
     if (e.target.closest && e.target.closest("#funkcije-okvir, #vizuali-okvir")) zapamtiDinamicke();
     osvjeziUvjete();

@@ -95,8 +95,8 @@
         </fieldset>
 
         <div class="polje">
-          <label for="cime">Opišite ukratko čime se bavite <span class="zv">*</span></label>
-          <textarea id="cime" name="cime" rows="3" maxlength="800" required></textarea>
+          <label for="cime">Opišite ukratko čime se bavite <span class="op">(opcionalno)</span></label>
+          <textarea id="cime" name="cime" rows="3" maxlength="800"></textarea>
           <p class="pomoc">Jedna ili dvije rečenice, npr. što nudite i kome.</p>
         </div>
 
@@ -270,12 +270,19 @@
         </div>
 
         <fieldset id="cjenik-nacin-okvir">
-          <legend>Kako želite unijeti cjenik? <span class="zv" id="cjenik-zv">*</span></legend>
-          <div class="mreza m3">
-            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Tablica"><span class="ozn"></span><span><span class="t">Upisujem u tablicu</span><span class="d">Redak po redak, najtočnije</span></span></label>
-            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Zalijepljeni tekst"><span class="ozn"></span><span><span class="t">Lijepim tekst cjenika</span><span class="d">Kopirajte postojeći cjenik ovdje</span></span></label>
-            <label class="izbor"><input type="radio" name="cjenik_nacin" value="Poslat ću naknadno"><span class="ozn"></span><span><span class="t">Poslat ću naknadno</span><span class="d">Npr. fotografiju ili PDF cjenika e&#8209;mailom</span></span></label>
-            <label class="izbor" id="cjenik-preskoci-izbor" hidden><input type="radio" name="cjenik_nacin" value="Preskačem (samo B2B)"><span class="ozn"></span><span><span class="t">Preskačem cjenik</span><span class="d">Samo za poslovanje isključivo s firmama</span></span></label>
+          <legend>Kako želite dostaviti cjenik? <span class="zv" id="cjenik-zv">*</span></legend>
+          <p class="pomoc">Odaberite jednu od dvije mogućnosti.</p>
+          <div class="mreza m2 cj-glavni">
+            <label class="izbor cj-k" id="cj-sada-kartica"><input type="radio" name="cjenik_glavni" value="Unijet ću cjenik sada"><span class="ozn"></span><span><span class="t">Unijet ću cjenik sada</span><span class="d">Sami upišite stavke u tablicu ili zalijepite tekst cjenika</span></span></label>
+            <label class="izbor cj-k"><input type="radio" name="cjenik_nacin" value="Poslat ću naknadno"><span class="ozn"></span><span><span class="t">Poslat ću cjenik naknadno</span><span class="d">Nemate ga sada pri ruci? Nastavite dalje i pošaljite ga kasnije (fotografija, PDF ili tekst)</span></span></label>
+            <label class="izbor cj-k" id="cjenik-preskoci-izbor" hidden><input type="radio" name="cjenik_nacin" value="Preskačem (samo B2B)"><span class="ozn"></span><span><span class="t">Preskačem cjenik</span><span class="d">Samo za poslovanje isključivo s firmama</span></span></label>
+          </div>
+          <div class="cj-podizbor" id="cjenik-podizbor" hidden>
+            <span class="cj-pod-lbl" id="cj-pod-lbl">Kako želite unijeti cjenik?</span>
+            <div class="cipovi" role="group" aria-labelledby="cj-pod-lbl">
+              <label class="cip"><input type="radio" name="cjenik_nacin" value="Tablica"><span>Upisujem u tablicu</span></label>
+              <label class="cip"><input type="radio" name="cjenik_nacin" value="Zalijepljeni tekst"><span>Lijepim tekst cjenika</span></label>
+            </div>
           </div>
         </fieldset>
 
@@ -494,16 +501,50 @@
           </div>
         </fieldset>
 
+        <div class="izgled-blok">
+        <div class="grana-naslov izgled-naslov">Izgled i stil stranice <span class="op">(sve opcionalno)</span></div>
+        <p class="pomoc">Odaberite okom — uzorci su ilustrativni. Ako niste sigurni, prepustite izbor NEXORI.</p>
+
         <fieldset>
-          <legend>Kakav vam se izgled sviđa?</legend>
-          <div class="mreza m2">
-            <label class="izbor"><input type="radio" name="stil" value="Moderan i futuristički"><span class="ozn"></span><span><span class="t">Moderan i futuristički</span><span class="d">Tamna podloga, svjetlosni naglasci, čiste linije</span></span></label>
-            <label class="izbor"><input type="radio" name="stil" value="Elegantan i luksuzan"><span class="ozn"></span><span><span class="t">Elegantan i luksuzan</span><span class="d">Puno prostora, profinjene boje, filmski dojam</span></span></label>
-            <label class="izbor"><input type="radio" name="stil" value="Topao i prirodan"><span class="ozn"></span><span><span class="t">Topao i prirodan</span><span class="d">Prirodne boje, ugodan i domaći dojam</span></span></label>
-            <label class="izbor"><input type="radio" name="stil" value="Svijetao i minimalistički"><span class="ozn"></span><span><span class="t">Svijetao i minimalistički</span><span class="d">Bijela podloga, jednostavno i pregledno</span></span></label>
-            <label class="izbor"><input type="radio" name="stil" value="Prepustite NEXORI"><span class="ozn"></span><span><span class="t">Prepustite NEXORI</span><span class="d">Predložit ćemo stil koji najbolje odgovara vašem poslu</span></span></label>
+          <legend>Stil stranice</legend>
+          <div class="mreza m3 stil-mreza">
+            <label class="izbor stil"><input type="radio" name="stil" value="Moderan i futuristički"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-tech" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Moderan i futuristički</span><span class="d">Tamna podloga, svjetlosni naglasci, čiste linije</span><span class="paleta" aria-hidden="true"><i style="background:#070b16"></i><i style="background:#38d6ff"></i><i style="background:#7c5cff"></i></span></span></label>
+            <label class="izbor stil"><input type="radio" name="stil" value="Elegantan i luksuzan"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-luksuz" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Elegantan i luksuzan</span><span class="d">Puno prostora, profinjene boje, filmski dojam</span><span class="paleta" aria-hidden="true"><i style="background:#0d0c0b"></i><i style="background:#c9a46a"></i><i style="background:#f3ead9"></i></span></span></label>
+            <label class="izbor stil"><input type="radio" name="stil" value="Topao i prirodan"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-toplo" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Topao i prirodan</span><span class="d">Prirodne boje, ugodan i domaći dojam</span><span class="paleta" aria-hidden="true"><i style="background:#fbeedd"></i><i style="background:#b5623a"></i><i style="background:#5a3320"></i></span></span></label>
+            <label class="izbor stil"><input type="radio" name="stil" value="Svijetao i minimalistički"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-minimal" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Svijetao i minimalistički</span><span class="d">Bijela podloga, jednostavno i pregledno</span><span class="paleta" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#111111"></i><i style="background:#bdbdbd"></i></span></span></label>
+            <label class="izbor stil"><input type="radio" name="stil" value="Svijetao i mediteranski"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-mediteran" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Svijetao i mediteranski</span><span class="d">Svijetlo, prozračno, more i kamen</span><span class="paleta" aria-hidden="true"><i style="background:#fbf8f1"></i><i style="background:#2b8aa3"></i><i style="background:#e07a4f"></i></span></span></label>
+            <label class="izbor stil"><input type="radio" name="stil" value="Prepustite NEXORI"><span class="stil-kvacica" aria-hidden="true"></span><span class="mock mk-nexora" aria-hidden="true"><span class="m-nav"><span class="m-logo"></span><span class="m-dot"><i></i><i></i><i></i></span></span><span class="m-h"></span><span class="m-h2"></span><span class="m-p"></span><span class="m-btn"></span><span class="m-img"></span></span><span class="stil-txt"><span class="t">Prepustite NEXORI</span><span class="d">Predložit ćemo stil koji najbolje odgovara vašem poslu</span><span class="paleta" aria-hidden="true"><i style="background:#0b0c10"></i><i style="background:#e3b873"></i><i style="background:#c98a55"></i></span></span></label>
           </div>
         </fieldset>
+
+        <fieldset>
+          <legend>Paleta boja <span class="op">(opcionalno)</span></legend>
+          <div class="mreza m2 pal-mreza">
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Crno-zlatno / luksuzno"><span class="boje " aria-hidden="true"><i style="background:#0d0c0b"></i><i style="background:#1f1c18"></i><i style="background:#c9a46a"></i><i style="background:#f3ead9"></i></span><span class="t">Crno-zlatno / luksuzno</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Svijetlo-bež / toplo"><span class="boje " aria-hidden="true"><i style="background:#f5ecdc"></i><i style="background:#e6d3b3"></i><i style="background:#c98a55"></i><i style="background:#7a4a2a"></i></span><span class="t">Svijetlo-bež / toplo</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Tamno-futurističko"><span class="boje " aria-hidden="true"><i style="background:#070b16"></i><i style="background:#0d1426"></i><i style="background:#38d6ff"></i><i style="background:#7c5cff"></i></span><span class="t">Tamno-futurističko</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Svježe-minimalističko"><span class="boje " aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#f2f4f5"></i><i style="background:#9fb8b0"></i><i style="background:#1f2a2e"></i></span><span class="t">Svježe-minimalističko</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Krem + maslinasto zelena"><span class="boje " aria-hidden="true"><i style="background:#f5efdf"></i><i style="background:#e6dcc3"></i><i style="background:#6b7a3a"></i><i style="background:#3f4a24"></i></span><span class="t">Krem + maslinasto zelena</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Bijela + jadransko plava"><span class="boje " aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#d8ecf3"></i><i style="background:#1f7fa6"></i><i style="background:#0f3f5c"></i></span><span class="t">Bijela + jadransko plava</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Pijesak + terakota"><span class="boje " aria-hidden="true"><i style="background:#efe0c8"></i><i style="background:#d9c2a0"></i><i style="background:#c4623a"></i><i style="background:#7a3a24"></i></span><span class="t">Pijesak + terakota</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Tamnozelena + bakar"><span class="boje " aria-hidden="true"><i style="background:#0f2a22"></i><i style="background:#1d4436"></i><i style="background:#b8733a"></i><i style="background:#e6c3a0"></i></span><span class="t">Tamnozelena + bakar</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Puderasto ružičasta + toplo siva"><span class="boje " aria-hidden="true"><i style="background:#f6dfe0"></i><i style="background:#e9c3c6"></i><i style="background:#a89a92"></i><i style="background:#6e645e"></i></span><span class="t">Puderasto ružičasta + toplo siva</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor pal-k"><input type="radio" name="paleta" value="Boje mog brenda / po prijedlogu NEXORE"><span class="boje logo" aria-hidden="true"><i style="background:#9a958c"></i><i style="background:#d9d4ca"></i><i style="background:#e3b873"></i></span><span class="t">Boje mog brenda / po prijedlogu NEXORE</span><span class="pal-kvacica" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Stil teksta / tipografija <span class="op">(opcionalno)</span></legend>
+          <div class="mreza m3 font-mreza">
+            <label class="izbor font-k"><input type="radio" name="font" value="Elegantan serif"><span class="uzorak f-serif" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Elegantan serif</span><span class="d">Luksuz, butik, apartmani, vino</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor font-k"><input type="radio" name="font" value="Čisti moderni sans"><span class="uzorak f-sans" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Čisti moderni sans</span><span class="d">Minimalizam, tech, moderna usluga</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor font-k"><input type="radio" name="font" value="Hrabri urednički"><span class="uzorak f-bold" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Hrabri urednički</span><span class="d">Veliki naslovi, jak kontrast, magazin</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor font-k"><input type="radio" name="font" value="Topli / prijateljski"><span class="uzorak f-topli" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Topli / prijateljski</span><span class="d">Zaobljeniji, pristupačan dojam</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor font-k"><input type="radio" name="font" value="Kombinacija: serif naslov + čisti sans tekst"><span class="uzorak f-komb" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Kombinacija: serif naslov + čisti sans tekst</span><span class="d">Bezvremenski premium</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+            <label class="izbor font-k"><input type="radio" name="font" value="Po prijedlogu NEXORE"><span class="uzorak f-nexora" aria-hidden="true"><span class="uz-h">Dobrodošli</span><span class="uz-p">Kratki uzorak teksta na vašoj stranici.</span></span><span class="stil-txt"><span class="t">Po prijedlogu NEXORE</span><span class="d">Odabrat ćemo font koji najbolje pristaje vašem stilu</span></span><span class="pal-kvacica" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+        </div>
 
         <fieldset>
           <legend>Kakve su vaše fotografije?</legend>
