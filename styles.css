@@ -148,11 +148,14 @@ table.cjenik input,table.cjenik select{min-height:44px;padding:.5rem .6rem}
   table.cjenik{min-width:0}
   table.cjenik thead{display:none}
   table.cjenik,table.cjenik tbody,table.cjenik tr,table.cjenik td{display:block;width:100%}
-  table.cjenik tr{position:relative;border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem .3rem;margin-bottom:.8rem;background:var(--panel)}
+  /* Gornja traka kartice (≈3.5rem) rezervirana je za redni broj i gumb ×, pa gumb ne preklapa polje „Naziv usluge” */
+  table.cjenik tr{position:relative;border:1px solid var(--line);border-radius:14px;padding:3.5rem .7rem .3rem;margin-bottom:.8rem;background:var(--panel)}
   table.cjenik td{border:0;padding:.25rem 0}
   table.cjenik td[data-l]::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--gold2);font-weight:700;margin-bottom:.15rem}
-  table.cjenik td.rb{position:absolute;top:.5rem;right:3.4rem}
-  table.cjenik td.akc{position:absolute;top:.35rem;right:.5rem;width:auto}
+  table.cjenik td.rb{position:absolute;top:1.05rem;left:.75rem;width:auto;padding:0;text-align:left;font-weight:700}
+  table.cjenik td.rb::before{content:"Stavka "}
+  table.cjenik td.akc{position:absolute;top:.45rem;right:.45rem;width:auto;padding:0}
+  table.cjenik .ukloni{width:44px;height:44px;touch-action:manipulation}
 }
 
 /* Gumbi */

@@ -647,8 +647,14 @@
   function nacrtajPregled(ciljId, d) {
     d = d || skupiPodatke();
     var dl = $(ciljId);
+    var redovi = redoviSazetka(d);
+    // Isti sadržaj se ne crta ponovno: izlazak iz polja (change) tada ne mijenja raspored
+    // i gumb „Pošalji validaciju” ostaje na mjestu između pritiska i otpuštanja.
+    var potpis = JSON.stringify(redovi);
+    if (dl.getAttribute("data-potpis") === potpis) return;
+    dl.setAttribute("data-potpis", potpis);
     dl.innerHTML = "";
-    redoviSazetka(d).forEach(function (x) {
+    redovi.forEach(function (x) {
       var dt = document.createElement("dt"); dt.textContent = x[0];
       var dd = document.createElement("dd"); dd.textContent = x[1];
       dl.appendChild(dt); dl.appendChild(dd);
@@ -758,7 +764,12 @@
   }
 
   /* ---------- Događaji ---------- */
-  forma.addEventListener("input", function () { spremiOdgodjeno(); });
+  forma.addEventListener("input", function () {
+    // Sažetak se osvježava već tijekom unosa, a ne tek na izlasku iz polja — inače bi se
+    // na blur sadržaj iznad gumba promijenio i prvi klik na „Pošalji validaciju” bi promašio.
+    if (korak === UKUPNO) nacrtajPregled("pregled-dl");
+    spremiOdgodjeno();
+  });
   forma.addEventListener("change", function (e) {
     var n = e.target && e.target.name;
     cjenikGlavniKlik = n === "cjenik_glavni";
